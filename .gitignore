@@ -1,0 +1,60 @@
+# Datasets & Images (DO NOT COMMIT)
+/data/
+/datasets/
+/input/
+/images/
+/imgs/
+/ground_truth/
+*.png
+*.jpg
+*.jpeg
+*.bmp
+*.tif
+*.tiff
+*.webp
+
+# Model Weights, Memory Banks & Caches
+/models/
+/hf_cache/
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.onnx
+*.engine
+*.safetensors
+*.npy
+*.npz
+
+# Outputs, Logs & Archives
+/outputs/
+/output/
+/pred/
+/pred_maps/
+/logs/
+*.log
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+state.txt
+error_report.txt
+train_summary.json
+diag.json
+
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

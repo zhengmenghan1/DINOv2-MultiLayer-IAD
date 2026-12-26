@@ -1,0 +1,19 @@
+# 基础数值与图像
+numpy==1.26.4  # torch 2.1.2 与 NumPy 2.x 不兼容，必须锁定 1.x
+pillow>=10.0
+opencv-python>=4.9
+scipy>=1.11
+# ViT 主干（主路径强依赖：DINOv2 权重加载）—— 版本需与本地权重缓存一致
+timm==1.0.22
+huggingface_hub==0.25.2  # 锁定旧版 API（1.x 缓存结构变更）
+# 指标交叉验证（可选但建议）
+scikit-learn>=1.4
+# 配置与表格
+pyyaml>=6.0
+pandas>=2.0
+openpyxl>=3.1
+tqdm>=4.66
+# 可视化
+matplotlib>=3.8
+# 说明：torch / torchvision 单独装 cu128 版（见 README）
+#   .venv/Scripts/python.exe -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128

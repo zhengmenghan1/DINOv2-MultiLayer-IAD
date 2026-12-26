@@ -1,0 +1,73 @@
+# Omni-AD 工业异常检测赛 — 项目配置
+# 分数图的采样密度按原图尺寸确定，不随固定输入尺寸变化。
+
+project:
+  name: omni-ad-30
+  seed: 42
+  device: cuda
+  # 平台账号
+  platform_account: <your_platform_account>
+
+paths:
+  data_root: ./data/omni-ad-30
+  outputs: ./outputs
+  platform_input: /input
+  platform_output: /output
+
+data:
+  categories: null            # null = 全部 30 类
+
+  # 粗扫阶段保持宽高比，不将所有图像强制缩放为正方形。
+  # 粗扫阶段保持长宽比，把【长边】缩到 coarse_long_side；短边按比例。
+  # 这样 603×83 这种细长图不会被纵向拉伸 6 倍。
+  coarse_long_side: 640
+  coarse_size_multiple: 14    # 对齐 ViT patch，避免插值伪影
+  pad_mode: reflect
+
+  # 精修阶段：从粗分数图取 top-K 可疑区，回【原生分辨率】裁块。
+  zoom_topk: 3                # K 块（批一次前向，控制延迟）
+  zoom_tile: 640              # 裁块边长（原生像素尺度）
+  zoom_context_ratio: 2.0     # 裁块相对可疑框的放大倍数（给足上下文）
+  mask_threshold: 0.5         # GT mask 二值化阈值
+
+# 像素级指标在原图尺寸上计算。网络输出尺寸可以不同，
+# 最终分数图必须与 mask 同形状（本模块对形状不一致直接报错）。
+metrics:
+  compute_at_original_resolution: true   # 禁止改成 false
+  auroc_max_fpr: 0.3                     # AUPRO 的 FPR 上限
+  histogram_bins: 10000                  # 大图 OOM 保护：固定区间直方图聚合
+  histogram_range: [-5.0, 5.0]
+
+train:
+  # 记忆库式方法：训练=只用正常样本建库，无需梯度
+  bank_type: coreset          # coreset | kmeans
+  bank_size: 4096
+  coreset_ratio: 0.1
+  max_patches: 400000         # 内存保护
+  amp: true
+  num_workers: 4
+  # 训练集内增强（合规：仅源自官方训练集）
+  augment:
+    enabled: true             # nameplate7 只有 6 张训练图，必须靠增强
+    flips: true
+    small_rotation_deg: 5
+    brightness_jitter: 0.1
+    gaussian_noise: 0.01
+
+infer:
+  # 推理时模型完全冻结（见 src/compliance.py::frozen_inference）
+  frozen: true
+  score_map_upsample: bicubic   # 分数图回原图尺寸的插值方式
+  # 高斯平滑 sigma 在原图像素尺度上按类标定
+  sigma_per_class: null         # 由 tools 在 dev 集上标定后写入 configs/per_class.yaml
+  sigma_default: 1.0
+  # 延迟预算
+  latency_budget_ms: 100
+  latency_safety_ms: 70         # 预留延迟余量，目标控制在 70ms 内
+  mem_ceiling_gb: 24
+
+output:
+  # 平台输出：二值多边形（segmentation），阈值逐类标定
+  polygon_mode: true
+  polygon_eps_ratio: 0.002      # approxPolyDP 的 eps
+  always_write_empty: true      # 无缺陷图也输出空数组 []
