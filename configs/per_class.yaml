@@ -1,0 +1,229 @@
+defaults:
+  bank_size: 8192
+  sigma: 1.0
+  layers:
+  - 2
+  - 5
+  - 8
+  - 11
+classes:
+  air_conditioner_filter:
+    input_size: 518
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4541
+    min_area: 0
+    sigma: 1.5
+  battery_piece:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6914
+    min_area: 0
+    sigma: 0.5
+  battery_tab2:
+    input_size: 1036
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5947
+    min_area: 0
+    sigma: 2.0
+    # 开发集评估：峰值保持上采样 k=8、blend=0.5
+    # F1 +0.0135 / AP +0.0113 / PRO +0.0054 / AUROC +0.0046
+    pixel_post: {up_k: 8, up_blend: 0.5}
+  button1:
+    input_size: 1036
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6914
+    min_area: 0
+    sigma: 0.5
+  capacitor1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6299
+    min_area: 0
+    sigma: 0.75
+    # 开发集评估：峰值保持上采样 k=8、blend=0.5
+    # F1 +0.0070 / AP +0.0039 / PRO +0.0052 / AUROC +0.0023
+    pixel_post: {up_k: 8, up_blend: 0.5}
+  capacitor3:
+    input_size: 518
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6387
+    min_area: 0
+    sigma: 0.75
+  ceramic_wafer:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    # 开发集逐类扫描得到的阈值（pixel_F1 0.0700→0.0837，
+    # +0.0137）。排序类指标（auroc/ap/aupro）不受阈值影响，只有 F1 依赖它。
+    threshold: 0.6
+    min_area: 0
+    sigma: 0.5
+    # 开发集评估：
+    # cs 锐化 PRO 0.9385→0.9744、pixel_f1 0.1641→0.2297；图像分 max→mean +8.2 分
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.7}
+    image_agg: mean
+  character_string:
+    input_size: 1036
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5244
+    min_area: 0
+    sigma: 0.75
+  chip1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4941
+    min_area: 0
+    # 开发集评估：图像分使用 q99.9
+    image_agg: q99.9
+  cloth3:
+    input_size: 784
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6387
+    min_area: 0
+    # 开发集样本较少，采用默认 max 聚合以降低过拟合风险。
+    # ceramic_wafer 单独使用 mean，开发集表现更稳定。
+    sigma: 0.5
+  coffee_cup_lid1:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    min_area: 0
+    sigma: 0.5
+    # 开发集比较后保留默认 max 聚合。
+  dumplings2:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6387
+    min_area: 0
+    sigma: 0.5
+  ice_cream_stick:
+    input_size: 518
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5859
+    min_area: 0
+    sigma: 0.5
+  infusion_bottle_bottom5:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6123
+    min_area: 0
+    sigma: 0.5
+    # 开发集比较后保留默认 max 聚合。
+    # 开发集评估：center-surround σ=8、λ=0.5
+    # F1 +0.0034 / AP +0.0078 / PRO +0.0279 / AUROC +0.0070
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.5}
+  infusion_pipe_interface2:
+    input_size: 518
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4189
+    min_area: 0
+    # 开发集评估：峰值保持上采样 k=16、blend=0.5
+    # F1 +0.0028 / AP +0.0088 / PRO +0.0002 / AUROC +0.0062
+    pixel_post: {up_k: 16, up_blend: 0.5}
+  iron_lattice:
+    input_size: 1036
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.6299
+    min_area: 0
+    sigma: 0.5
+    # 开发集评估：center-surround σ=8、λ=0.5
+    # F1 +0.0479 / AP +0.0560 / PRO +0.0235 / AUROC +0.0025
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.5}
+  led:
+    input_size: 784
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.3176
+    min_area: 0
+    # 开发集比较后保留默认 max 聚合。
+  lunch_box_lid:
+    input_size: 518
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    min_area: 0
+    sigma: 0.75
+  nameplate7:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.375
+    min_area: 0
+    sigma: 0.5
+    # 开发集评估：
+    # 峰值保持上采样 k=8、blend=0.5 的开发集结果：pixel_f1 0.2200→0.2292、
+    # pixel_ap 0.1339→0.1495、AUPRO 0.7896→0.7990。
+    # 当前配置只使用峰值保持上采样，避免与锐化叠加。
+    pixel_post: {up_k: 8, up_blend: 0.5}
+  remote_control:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5244
+    min_area: 0
+    sigma: 0.5
+    # 开发集评估：center-surround σ=8、λ=0.5
+    # F1 +0.0088 / AP +0.0139 / PRO +0.0128 / AUROC +0.0005
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.5}
+  resistance13:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5013
+    min_area: 0
+  screw_thread:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4025
+    min_area: 0
+  silicon_piece1:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5596
+    min_area: 0
+    sigma: 0.5
+  solar_panel:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5299
+    min_area: 0
+  spindle_top:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5596
+    min_area: 0
+    sigma: 0.75
+    # 开发集评估：center-surround 锐化后 PRO 和 pixel_f1 均提升；
+    # 图像分 max→top1%（+3.6 分，exp_postprocess）
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.7}
+    image_agg: top1%
+  wafer2:
+    input_size: 1036
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5222
+    min_area: 0
+    # 开发集评估（按官方 PRO 口径）：
+    # center-surround 锐化 lambda=0.85：PRO 0.5142→0.8237、pixel_f1 0.3228→0.3499、
+    # pixel_ap 0.2408→0.2636、pixel_auroc 0.9038→0.9255（四项指标均提升）。
+    # λ 取 0.85；图像级分数保留未锐化图的 max。
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.85}
+  webbing:
+    input_size: 1036
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4552
+    min_area: 0
+  work_piece12:
+    input_size: 784
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4102
+    min_area: 0
+    sigma: 1.0
+  work_piece14:
+    input_size: 518
+    backbone: vit_small_patch14_reg4_dinov2.lvd142m
+    threshold: 0.4805
+    min_area: 0
+    sigma: 0.5
+  work_piece7:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.5859
+    min_area: 0
+    sigma: 0.75
+    # 开发集评估：center-surround 锐化后 PRO 和 pixel_f1 均提升；
+    # pixel_f1 0.4121→0.4485。图像分保持 max。
+    pixel_post: {cs_sigma: 8.0, cs_lambda: 0.5}

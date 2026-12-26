@@ -1,0 +1,151 @@
+classes:
+  air_conditioner_filter:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  battery_piece:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  battery_tab2:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  button1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  capacitor1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  capacitor3:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  ceramic_wafer:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  character_string:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  chip1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  cloth3:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  coffee_cup_lid1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  dumplings2:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  ice_cream_stick:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  infusion_bottle_bottom5:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  infusion_pipe_interface2:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  iron_lattice:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  led:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  lunch_box_lid:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  nameplate7:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  remote_control:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  resistance13:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  screw_thread:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  silicon_piece1:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  solar_panel:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  spindle_top:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  wafer2:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  webbing:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  work_piece12:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  work_piece14:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
+  work_piece7:
+    input_size: 784
+    backbone: vit_base_patch14_reg4_dinov2.lvd142m
+    threshold: 0.542
+    sigma: 1.0
