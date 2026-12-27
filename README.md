@@ -1,6 +1,6 @@
 # DINOv2-MultiLayer-IAD: Unsupervised Industrial Anomaly Detection and Localization with Frozen Multi-Layer DINOv2 Features and Memory Bank
 
-**English** | [简体中文](README_zh.md)
+**English** | [简体中文](README_zh.md) | [Русский](README_ru.md)
 
 An unsupervised industrial defect detection and pixel-level localization framework built on frozen pre-trained **DINOv2** multi-layer patch features and a normal-sample **Memory Bank**. Designed for the 30-class **Omni-AD (CVPR 2026)** industrial inspection benchmark, it balances localization accuracy, low-latency inference, and strict unsupervised compliance constraints.
 
