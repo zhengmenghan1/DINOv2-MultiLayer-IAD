@@ -1,6 +1,6 @@
 # DINOv2-MultiLayer-IAD：基于冻结 DINOv2 多层特征与记忆库的工业异常检测与定位框架
 
-[English](README.md) | **简体中文**
+[English](README.md) | **简体中文** | [Русский](README_ru.md)
 
 基于冻结预训练 **DINOv2** 多层特征与正常样本记忆库（Memory Bank）的工业缺陷无监督检测与像素级定位方案，面向 **Omni-AD（CVPR 2026）** 30 类工业质检基准，兼顾定位精度、推理速度与严格的无监督合规约束。
 
